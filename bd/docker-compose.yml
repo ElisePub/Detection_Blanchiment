@@ -1,0 +1,22 @@
+name: detection-blanchiment
+
+services:
+  neo4j:
+    image: neo4j:5.26.35-community   # version LTS figée : même base sur tous les PC
+    container_name: blanchiment-neo4j
+    restart: unless-stopped
+    ports:                           # accessibles seulement depuis ce PC
+      - "127.0.0.1:${NEO4J_PORT_HTTP:-7474}:7474"
+      - "127.0.0.1:${NEO4J_PORT_BOLT:-7687}:7687"
+    environment:
+      NEO4J_AUTH: "neo4j/${NEO4J_PASSWORD:?copier .env.example en .env}"
+      NEO4J_server_memory_heap_initial__size: "${NEO4J_HEAP:-1G}"
+      NEO4J_server_memory_heap_max__size: "${NEO4J_HEAP:-1G}"
+      NEO4J_server_memory_pagecache_size: "${NEO4J_PAGECACHE:-512M}"
+      NEO4J_dbms_security_procedures_unrestricted: "gds.*,apoc.*"
+    volumes:
+      - donnees_neo4j:/data
+      - ./plugins:/plugins:ro        # GDS et APOC, téléchargés par installer.py
+
+volumes:
+  donnees_neo4j:

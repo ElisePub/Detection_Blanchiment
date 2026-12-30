@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+dist/
+.env
+bd/plugins/*
+!bd/plugins/.gitkeep
+bd/donnees_brutes/
+bd/donnees_completes/
+
+bd/.env
+.idea/
